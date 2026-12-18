@@ -1,0 +1,104 @@
+{
+  "doctype": "resume",
+  "meta": {
+    "theme": "modern",
+    "paper": "letter",
+    "filename_stem": "Jordan-Alvarez-Resume",
+    "target": { "company": "Ridgeline Recycling", "role": "Warehouse and Logistics Manager" },
+    "max_pages": 1
+  },
+  "basics": {
+    "name": "Jordan Alvarez",
+    "headline": "Warehouse & Logistics Manager · Manufacturing and 3PL Operations",
+    "location": "Columbus, OH",
+    "phone": "555-010-0142",
+    "email": "jordan.alvarez@example.com",
+    "links": [{ "label": "linkedin.com/in/jordan-alvarez-example", "url": "https://www.linkedin.com/in/jordan-alvarez-example" }]
+  },
+  "summary": "Warehouse and logistics manager with 13 years in distribution and manufacturing, from forklift operator to running a 60-person, three-shift operation. Opened a new 210,000 sq ft fulfillment building on schedule, cut inventory variance by more than half, and built training that sister sites still use. Bilingual in English and Spanish.",
+  "sections": [
+    {
+      "type": "highlights",
+      "heading": "Core Strengths",
+      "items": [
+        { "label": "Site Launches", "text": "Stood up receiving, storage and shipping flows for a new building in 14 weeks." },
+        { "label": "Inventory Control", "text": "Cycle-count programs, slotting, and WMS clean-ups that auditors sign off on." },
+        { "label": "People", "text": "Bilingual trainer; promote-from-within leads; fair, posted overtime rules." }
+      ]
+    },
+    {
+      "type": "experience",
+      "heading": "Experience",
+      "items": [
+        {
+          "org": "Lakeshore Fulfillment",
+          "location": "Columbus, OH",
+          "blurb": "E-commerce and retail fulfillment for home-goods brands; about 300 employees on site.",
+          "roles": [
+            {
+              "title": "Operations Manager",
+              "start": "Aug 2021",
+              "end": "Present",
+              "bullets": [
+                { "lead": "Launch", "text": "Opened a new **210,000 sq ft** building in 14 weeks: racking layout, WMS setup, hiring and training for three shifts.", "claims": ["C-020"] },
+                { "lead": "Inventory", "text": "Cut quarterly inventory variance from about **1.9% to 0.7%** with a daily cycle-count plan and locked pick faces.", "claims": ["C-021"] },
+                { "lead": "Team", "text": "Manage 3 supervisors, 6 leads and about 60 associates shipping roughly 9,000 orders a day at peak.", "claims": ["C-022"] },
+                { "text": "Brought dock-to-stock time from 3 days to under 24 hours by splitting receiving into its own crew.", "claims": ["C-023"] }
+              ]
+            }
+          ]
+        },
+        {
+          "org": "Corvan Electronics",
+          "location": "Columbus, OH",
+          "blurb": "Server manufacturer (data-center hardware); full-service logistics site.",
+          "roles": [
+            {
+              "title": "Warehouse Manager",
+              "start": "May 2018",
+              "end": "Jul 2021",
+              "bullets": [
+                { "lead": "Sister sites", "text": "Wrote the receiving and kitting playbook and trained new warehouse teams at two sister sites.", "claims": ["C-014"] },
+                { "text": "Ran weekly payroll approval and scheduling for a 35-person team across two shifts.", "claims": ["C-015"] },
+                { "text": "Passed three customer audits in a row with no major findings.", "claims": ["C-016"] }
+              ]
+            }
+          ]
+        },
+        {
+          "org": "Harbor Point Logistics",
+          "location": "Toledo, OH",
+          "roles": [
+            {
+              "title": "Warehouse Supervisor",
+              "start": "Mar 2015",
+              "end": "May 2018",
+              "bullets": [
+                { "text": "Supervised second shift; raised pick accuracy to 99.5% with scan-to-confirm at staging.", "claims": ["C-008"] }
+              ]
+            },
+            { "title": "Forklift Operator / Lead", "start": "Jun 2012", "end": "Mar 2015", "bullets": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "skills",
+      "heading": "Skills & Systems",
+      "groups": [
+        { "label": "Systems", "items": ["SAP", "Manhattan WMS", "Excel (pivot tables, dashboards)"] },
+        { "label": "Equipment", "items": ["Sit-down, stand-up & reach forklifts", "Order pickers"] },
+        { "label": "Languages", "items": ["English", "Spanish (fluent)"] }
+      ]
+    },
+    {
+      "type": "certifications",
+      "heading": "Certifications & Training",
+      "items": [
+        { "title": "OSHA 30-Hour General Industry", "dates": "2022" },
+        { "title": "Lean Six Sigma Green Belt", "org": "Columbus State Community College", "dates": "2020" },
+        { "title": "Leadership Training", "org": "Harbor Point Logistics", "dates": "2016" }
+      ]
+    }
+  ]
+}

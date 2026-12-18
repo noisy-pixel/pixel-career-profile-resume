@@ -7,13 +7,32 @@ A set of AI skills that interviews you about your work history (typing or voice)
 - **It gets better every time.** New details you share while tailoring for one job are saved to your profile for the next one.
 - **Your data stays on your computer**, in a folder you can open and read (`Documents/Career Profile` by default).
 
+## What it makes
+
+Three designs, the same content in each. Every one also comes as an ATS-friendly Word file and plain text.
+
+<table>
+  <tr>
+    <th>Modern (default)</th>
+    <th>Classic</th>
+    <th>Compact</th>
+  </tr>
+  <tr>
+    <td><a href="docs/images/themes/modern-jordan-alvarez-resume-p1.png"><img src="docs/images/themes/modern-jordan-alvarez-resume-p1.png" width="270" alt="Modern theme resume"></a></td>
+    <td><a href="docs/images/themes/classic-jordan-alvarez-resume-p1.png"><img src="docs/images/themes/classic-jordan-alvarez-resume-p1.png" width="270" alt="Classic theme resume"></a></td>
+    <td><a href="docs/images/themes/compact-jordan-alvarez-resume-p1.png"><img src="docs/images/themes/compact-jordan-alvarez-resume-p1.png" width="270" alt="Compact theme resume"></a></td>
+  </tr>
+</table>
+
+**[See all themes →](docs/THEMES.md)** including two-page executive resumes and matching cover letters. (The people in the samples are invented.)
+
 ## What's inside
 
 | Skill | What it does | Say something like |
 |---|---|---|
 | `career-interview` | Builds and updates your profile through conversation; imports old resumes; runs follow-up rounds on open questions | "Help me with my resume", "Here's my old resume", "Let's fill in the gaps", "I got promoted" |
 | `job-tailor` | Reads a job posting, shows how well you fit, asks a few follow-ups, writes the resume and cover letter, and checks both. Without a posting it makes a general resume from your profile | "Here's a job I want to apply for", "Write a cover letter for this", "Am I a fit for this?", "Make me a resume from my profile" |
-| `resume-render` | Turns the content into PDF / Word / text in three designs (Modern, Classic, Compact) | "Try the classic look", "Make it one page", "I need a Word version" |
+| `resume-render` | Turns the content into PDF / Word / text in three designs ([Modern, Classic, Compact](docs/THEMES.md)) | "Try the classic look", "Make it one page", "I need a Word version" |
 
 ## Install
 
@@ -59,7 +78,7 @@ Career Profile/
 Keep this folder private. Don't put it in a shared or public Git repository.
 
 ## For maintainers
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit, the file formats and how to test changes.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit, the file formats and how to test changes. After changing a theme, regenerate the screenshots with `python tools/make_screenshots.py` (see [docs/THEMES.md](docs/THEMES.md#updating-these-screenshots)).
 
 ## License
 MIT. See [LICENSE](LICENSE). The bundled fonts are under the SIL Open Font License; see [FONTS-LICENSE.md](skills/resume-render/assets/fonts/FONTS-LICENSE.md).

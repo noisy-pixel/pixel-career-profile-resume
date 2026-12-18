@@ -30,7 +30,7 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 THEMES = ASSETS / "themes"
 FONTS = ASSETS / "fonts"
 FAMILY_NAMES = {"Inter": "Inter", "SpaceGrotesk": "Space Grotesk", "SourceSerif4": "Source Serif 4",
-                "SourceSans3": "Source Sans 3", "IBMPlexSans": "IBM Plex Sans"}
+                "SourceSans3": "Source Sans 3", "Figtree": "Figtree"}
 
 
 # ---------------------------------------------------------------- helpers
@@ -45,6 +45,55 @@ def inline(text: str) -> str:
 
 def plain(text: str) -> str:
     return re.sub(r"\*\*(.+?)\*\*", r"\1", str(text or ""))
+
+
+SMALL_WORDS = {"a", "an", "the", "and", "or", "nor", "but", "for", "of", "in", "on", "at", "to", "by",
+               "with", "vs", "vs.", "via", "per", "as", "from", "into"}
+
+
+def title_case(text: str) -> str:
+    """Headline-style Title Case that never lowers a capital: "Skills & systems" -> "Skills & Systems".
+
+    Small words stay lowercase except first and last; words with capitals already ("3PL", "iOS",
+    "SAP") are left exactly as written; each part of a hyphenated word is capitalized."""
+    words = str(text or "").split(" ")
+    last = len(words) - 1
+
+    def cap(part: str) -> str:
+        m = re.search(r"[A-Za-z]", part)
+        if not m or any(c.isupper() for c in part):
+            return part
+        i = m.start()
+        return part[:i] + part[i].upper() + part[i + 1:]
+
+    out = []
+    for n, w in enumerate(words):
+        if 0 < n < last and w in SMALL_WORDS:
+            out.append(w)
+        else:
+            out.append("-".join(cap(p) for p in w.split("-")))
+    return " ".join(out)
+
+
+def normalize_titles(doc: dict) -> None:
+    """Section headings, strength labels and skill-group labels render in Title Case in every format."""
+    if doc.get("summary_heading"):
+        doc["summary_heading"] = title_case(doc["summary_heading"])
+    for sec in doc.get("sections", []) or []:
+        if sec.get("heading"):
+            sec["heading"] = title_case(sec["heading"])
+        for item in (sec.get("items", []) if sec.get("type") == "highlights" else []):
+            if isinstance(item, dict) and item.get("label"):
+                item["label"] = title_case(item["label"])
+        for g in sec.get("groups", []) or []:
+            if g.get("label"):
+                g["label"] = title_case(g["label"])
+
+
+def tint(hex_color: str, amount: float) -> str:
+    """Mix a #rrggbb color with white; amount 0..1 is how much of the color is kept."""
+    rgb = [int(hex_color[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(255 - (255 - c) * amount):02x}" for c in rgb)
 
 
 def list_themes() -> list[str]:
@@ -161,7 +210,14 @@ def build_html(doc: dict, theme: str, paper: str, accent: str | None) -> str:
     base = (THEMES / "base.css").read_text(encoding="utf-8")
     theme_css = (THEMES / f"{theme}.css").read_text(encoding="utf-8")
     page = "@page { size: Letter; }" if paper == "letter" else "@page { size: A4; }"
-    accent_css = f":root {{ --accent: {accent}; }}" if accent and re.fullmatch(r"#[0-9a-fA-F]{6}", accent) else ""
+    # Pages 2+ carry "Name · Page 2 of 3" in the bottom margin; page 1 never does. Themes style it.
+    who = re.sub(r'["\\\n]', "", str((doc.get("basics") or {}).get("name") or ""))
+    page += (f'\n@page {{ @bottom-right {{ content: "{who} \\00B7  Page " counter(page) " of " counter(pages); }} }}'
+             "\n@page :first { @bottom-right { content: none; } }")
+    accent_css = ""
+    if accent and re.fullmatch(r"#[0-9a-fA-F]{6}", accent):
+        accent_css = (f":root {{ --accent: {accent}; --accent-soft: {tint(accent, 0.09)}; "
+                      f"--accent-ring: {tint(accent, 0.16)}; --accent-line: {tint(accent, 0.28)}; }}")
     basics = doc.get("basics", {})
     is_letter = doc.get("doctype") == "cover-letter"
     if is_letter:
@@ -321,6 +377,8 @@ def main() -> int:
         return 1
     if "doctype" not in doc:
         doc["doctype"] = "cover-letter" if "paragraphs" in doc else "resume"
+    if doc["doctype"] == "resume":
+        normalize_titles(doc)
     meta = doc.get("meta", {}) or {}
     theme = args.theme or meta.get("theme") or "modern"
     if theme not in list_themes():

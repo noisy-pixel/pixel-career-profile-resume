@@ -1,0 +1,171 @@
+{
+  "doctype": "resume",
+  "meta": {
+    "theme": "modern",
+    "paper": "letter",
+    "filename_stem": "Alexandra-Brennan-Hale-Resume",
+    "target": { "company": "Harborview Life & Annuity", "role": "Chief Operating Officer" },
+    "max_pages": 2
+  },
+  "basics": {
+    "name": "Alexandra Brennan-Hale",
+    "headline": "Operations Executive · Insurance & Financial Services · Customer Experience and Transformation",
+    "location": "Chicago, IL",
+    "phone": "555-010-0187",
+    "email": "alexandra.brennanhale@example.com",
+    "links": [{ "label": "linkedin.com/in/alexandra-brennan-hale-example", "url": "https://www.linkedin.com/in/alexandra-brennan-hale-example" }]
+  },
+  "summary": "Operations executive with 20+ years in insurance and financial services, currently leading a 1,450-person customer and claims organization with a $186M budget. Known for turning fragmented service operations into one measurable system: lower cost to serve, faster claims, and teams that promote from within. Trusted partner to the CEO, CIO and board on transformation, regulatory exams and large platform programs.",
+  "sections": [
+    {
+      "type": "highlights",
+      "heading": "Core Strengths",
+      "items": [
+        { "label": "Operating Model Design", "text": "Consolidated queues, sites and vendors into one routing model with a single scorecard." },
+        { "label": "Transformation at Scale", "text": "Ran a 30+ initiative portfolio worth $41M in run-rate savings." },
+        { "label": "Customer Experience", "text": "Digital self-service and first-contact resolution without trading away satisfaction." },
+        { "label": "Leadership Pipelines", "text": "Academies and rotations that fill most supervisor and manager roles internally." }
+      ]
+    },
+    {
+      "type": "list",
+      "heading": "Selected Accomplishments",
+      "items": [
+        "Cut cost per claim **22%** in three years while customer satisfaction stayed above 88%.",
+        "Grew online first notice of loss from **6% to 41%** of new claims after sponsoring a self-service launch.",
+        "Delivered a **$28M** claims platform replacement on budget in 14 months, partnering with the CIO.",
+        "Closed a state market-conduct exam with **zero findings** as operations lead.",
+        "Built a frontline-to-supervisor academy; **63%** of supervisor openings now filled internally."
+      ]
+    },
+    {
+      "type": "experience",
+      "heading": "Experience",
+      "items": [
+        {
+          "org": "Brightwater Financial Group",
+          "location": "Chicago, IL",
+          "blurb": "Regional insurance and retirement-services company; about 4,200 employees and $3.1B in annual revenue.",
+          "roles": [
+            {
+              "title": "Senior Vice President, Customer & Claims Operations",
+              "start": "Jan 2020",
+              "end": "Present",
+              "bullets": [
+                { "lead": "Scope", "text": "Lead 1,450 people across 5 service centers and 2 offshore partners, with a $186M operating budget; report to the Chief Operating Officer.", "claims": ["C-101"] },
+                { "lead": "Cost to serve", "text": "Cut cost per claim **22%** over three years by consolidating 9 separate queues into one skills-based routing model.", "claims": ["C-102"] },
+                { "lead": "Digital", "text": "Sponsored claims self-service: online first notice of loss rose from 6% to **41%** of new claims in two years.", "claims": ["C-103"] },
+                { "lead": "Platforms", "text": "Co-led the $28M claims platform replacement with the CIO; delivered on budget across 14 months with no service-level misses at cutover.", "claims": ["C-104"] },
+                { "lead": "Regulatory", "text": "Led the operations workstream of a state market-conduct exam that closed with zero findings.", "claims": ["C-105"] },
+                { "lead": "Talent", "text": "Built a frontline-to-supervisor academy; 63% of supervisor openings are now filled internally, up from 20%.", "claims": ["C-106"] }
+              ]
+            },
+            {
+              "title": "Vice President, Operations Transformation",
+              "start": "Mar 2017",
+              "end": "Dec 2019",
+              "bullets": [
+                { "text": "Stood up the transformation office: an 11-person team running 30+ initiatives worth **$41M** in run-rate savings.", "claims": ["C-110"] },
+                { "text": "Introduced one operations scorecard and quarterly business reviews now used by the executive committee.", "claims": ["C-111"] },
+                { "text": "Moved three back-office functions to a nearshore partner with no service-level misses during transition.", "claims": ["C-112"] },
+                { "text": "Consolidated 23 operations vendors to 9, saving $6.4M a year.", "claims": ["C-113"] }
+              ]
+            }
+          ]
+        },
+        {
+          "org": "Northgate Mutual Insurance",
+          "location": "Milwaukee, WI",
+          "blurb": "Property and casualty insurer; about 2,000 employees.",
+          "roles": [
+            {
+              "title": "Director, Claims Operations",
+              "start": "Jun 2012",
+              "end": "Feb 2017",
+              "bullets": [
+                { "text": "Ran auto and property claims intake and handling: 320 staff in two sites, about 180,000 claims a year.", "claims": ["C-120"] },
+                { "text": "Reduced average auto claim cycle time from 19 to 11 days with triage rules and a fast-track desk for simple claims.", "claims": ["C-121"] },
+                { "text": "Built the catastrophe surge plan used in three major storm seasons; cross-trained 90 staff as a reserve team.", "claims": ["C-122"] },
+                { "text": "Raised employee engagement scores 14 points in two years through manager coaching and clearer career paths.", "claims": ["C-123"] }
+              ]
+            },
+            {
+              "title": "Senior Manager, Process Excellence",
+              "start": "Aug 2010",
+              "end": "May 2012",
+              "bullets": [
+                { "text": "Led Lean Six Sigma projects across claims and underwriting worth $3.2M in annual savings; coached 12 Green Belts.", "claims": ["C-125"] },
+                { "text": "Redesigned subrogation handoffs, recovering an extra $1.1M in the first year.", "claims": ["C-126"] }
+              ]
+            }
+          ]
+        },
+        {
+          "org": "Calder & Finch Consulting",
+          "location": "Chicago, IL",
+          "blurb": "Management consulting firm focused on financial-services operations.",
+          "roles": [
+            {
+              "title": "Manager",
+              "start": "Jan 2008",
+              "end": "Jul 2010",
+              "bullets": [
+                { "text": "Managed engagement teams of 4–8 on operating-model and cost programs for insurers and regional banks.", "claims": ["C-130"] },
+                { "text": "Designed a shared-services model for a regional bank that cut back-office cost 18%.", "claims": ["C-131"] },
+                { "text": "Wrote the firm's claims-operations diagnostic, used on 10+ later engagements.", "claims": ["C-132"] }
+              ]
+            },
+            {
+              "title": "Senior Consultant",
+              "start": "Jul 2005",
+              "end": "Dec 2007",
+              "bullets": [
+                { "text": "Built cost and capacity models for six client operations; promoted to Manager ahead of cohort.", "claims": ["C-133"] }
+              ]
+            }
+          ]
+        },
+        {
+          "org": "Meridian Trust Bank",
+          "location": "Chicago, IL",
+          "roles": [
+            { "title": "Operations Analyst", "start": "Jun 2002", "end": "Jun 2005", "bullets": [
+              { "text": "Automated daily reconciliation reporting for deposit operations, saving about 25 staff hours a week.", "claims": ["C-140"] }
+            ] }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "education",
+      "heading": "Education",
+      "items": [
+        { "title": "MBA, Operations and Strategy", "org": "Lakemont University, Kessler School of Business", "dates": "2009", "detail": "Completed part-time while at Calder & Finch." },
+        { "title": "BA, Economics", "org": "Westbrook College", "dates": "2002", "detail": "Magna cum laude." }
+      ]
+    },
+    {
+      "type": "certifications",
+      "heading": "Certifications",
+      "items": [
+        { "title": "Chartered Property Casualty Underwriter (CPCU)", "dates": "2014" },
+        { "title": "Lean Six Sigma Black Belt", "dates": "2011" },
+        { "title": "Project Management Professional (PMP)", "dates": "2008" }
+      ]
+    },
+    {
+      "type": "skills",
+      "heading": "Skills & Expertise",
+      "groups": [
+        { "label": "Leadership", "items": ["P&L and budget ownership", "Board reporting", "Change management", "Vendor and offshore management"] },
+        { "label": "Operations", "items": ["Claims operations", "Contact centers", "Workforce management", "Lean Six Sigma", "Regulatory exams"] },
+        { "label": "Technology", "items": ["Guidewire ClaimCenter", "Salesforce Service Cloud", "ServiceNow", "Workday", "Tableau", "Power BI"] }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Board & Community",
+      "text": "Board member and finance committee chair, Lakeshore Food Partnership (2019–present). Mentor in the Lakemont University MBA mentoring program (2015–present)."
+    }
+  ]
+}

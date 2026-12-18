@@ -47,7 +47,11 @@ The claim, verification and scope model comes from James's earlier `career-data/
   4. writes the DOCX with `docx_writer.py` (pure zipfile/XML, single column, real heading and list styles) and the TXT.
 - Themes share one DOM and differ only in CSS. Each theme declares its fonts in its header comment (`fonts: Inter-400 …`).
 - Heading letter-spacing is kept at 0.06em or less. Wider tracking makes PDF text extraction (and so ATS parsing) split headings into letters ("S U M M A R Y").
-- The `compact` theme's left rail makes PDF text interleave headings and content line by line. The DOCX is the file meant for ATS portals.
+- No theme puts `position: relative/absolute` (or `z-index`) on boxes that hold text. Chromium paints positioned boxes in a later layer and writes their text after everything else in the PDF, so bullets or the name would come out of reading order for ATS parsers. Decoration is drawn with backgrounds, borders and in-flow pseudo-elements instead (bullet markers are inline-blocks hung into the indent; the modern timeline is a background gradient).
+- The DOCX is still the file meant for large ATS portals.
+- `render.py` applies Title Case (`title_case()`) to section headings, highlight labels and skill-group labels before building any format, so PDF, DOCX and TXT agree. It never lowers a capital that was written.
+- Multi-page: `render.py` adds an `@page @bottom-right` margin box with "Name · Page N of M", suppressed on `:first`; each theme sets the box's font (margin boxes don't inherit from `body`). Break rules live in `base.css`.
+- `pdf_engines.py` passes the browser an absolute output path: headless Edge/Chrome resolve a relative `--print-to-pdf` path against their own folder and silently write nothing.
 
 ## Platforms
 - **Claude Code and the Claude Desktop app (Cowork):** `.claude-plugin/plugin.json` plus `.claude-plugin/marketplace.json` (the repo is its own marketplace, with source `./`).

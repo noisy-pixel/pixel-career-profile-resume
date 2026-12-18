@@ -1,0 +1,24 @@
+{
+  "doctype": "cover-letter",
+  "meta": { "theme": "modern", "filename_stem": "Alexandra-Brennan-Hale-Cover-Letter" },
+  "basics": {
+    "name": "Alexandra Brennan-Hale",
+    "headline": "Operations Executive · Insurance & Financial Services",
+    "location": "Chicago, IL",
+    "phone": "555-010-0187",
+    "email": "alexandra.brennanhale@example.com"
+  },
+  "date": "December 18, 2026",
+  "recipient": { "name": "Thomas Reyes", "title": "Chief Executive Officer", "company": "Harborview Life & Annuity", "address": ["Chicago, IL"] },
+  "subject": "Chief Operating Officer",
+  "salutation": "Dear Mr. Reyes,",
+  "paragraphs": [
+    "Harborview is growing its annuity business faster than its service model was built for, and your search for a Chief Operating Officer asks for someone who can modernize operations without losing the customer trust the company is known for. That is the work I have led for the last decade, most recently as Senior Vice President of Customer & Claims Operations at Brightwater Financial Group.",
+    "At Brightwater I lead 1,450 people across five service centers and two offshore partners. By consolidating nine separate queues into one routing model, we cut cost per claim 22% over three years while customer satisfaction stayed above 88%. With our CIO I co-led a $28M claims platform replacement that came in on budget, and I led the operations side of a state market-conduct exam that closed with zero findings.",
+    "I also care about who runs the operation after me. The supervisor academy I built now fills 63% of supervisor openings from our own frontline, and it has changed how people see a career in service.",
+    "I would welcome a conversation about Harborview's next three years and how operations can carry the growth plan rather than slow it down."
+  ],
+  "closing": "Sincerely,",
+  "signature": "Alexandra Brennan-Hale",
+  "claims": ["C-101", "C-102", "C-104", "C-105", "C-106"]
+}

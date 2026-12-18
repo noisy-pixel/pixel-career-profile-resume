@@ -10,41 +10,42 @@
   --line: #c9ced6;
   --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
-  --size-body: 9.8pt;
+  --size-body: 10.2pt;
   --leading: 1.32;
 }
-@page { margin: 0.5in 0.65in 0.55in; }
+@page { margin: 0.5in 0.65in 0.55in;
+  @bottom-right { font: italic 8.4pt "Source Serif 4", Georgia, serif; color: #5c6370; } }
 
 .masthead { text-align: center; padding-bottom: 8px; border-bottom: 0.75pt solid var(--ink); }
-.name { font: 600 24pt/1.05 var(--font-display); letter-spacing: .01em; color: var(--accent); }
-.headline { font: italic 400 11pt/1.3 var(--font-display); color: var(--muted); margin-top: 4px; }
-.contact { margin-top: 7px; font-size: 9pt; color: var(--ink); }
+.name { font: 600 25pt/1.05 var(--font-display); letter-spacing: .01em; color: var(--accent); }
+.headline { font: italic 400 11.4pt/1.3 var(--font-display); color: var(--muted); margin-top: 4px; }
+.contact { margin-top: 7px; font-size: 9.4pt; color: var(--ink); }
 .contact .c-item:not(:last-child)::after { content: "|"; margin: 0 .6em; color: var(--line); }
 
 .sec { margin-top: 13px; }
-.sec h2 { font: 600 8.8pt/1 var(--font-display); letter-spacing: .06em;
+.sec h2 { font: 600 9.2pt/1 var(--font-display); letter-spacing: .06em;
   text-transform: uppercase; color: var(--accent); padding-bottom: 3px; margin-bottom: 6px;
   border-bottom: 0.5pt solid var(--line); }
-.sec-summary p { text-align: justify; hyphens: auto; }
 
-.highlights { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; row-gap: 2px; }
+/* Strengths and skills: one "Label: text" row each, same rhythm. */
+.highlights { display: grid; row-gap: 2px; }
 .highlights dt { display: inline; font-weight: 600; color: var(--accent); }
 .highlights dt::after { content: ": "; }
 .highlights dd { display: inline; }
 
 .job { margin-top: 8px; }
-.org { font: 600 11pt/1.2 var(--font-display); color: var(--ink); }
-.job-loc { font-size: 9pt; color: var(--muted); font-style: italic; }
+.org { font: 600 11.4pt/1.2 var(--font-display); color: var(--ink); }
+.job-loc { font-size: 9.4pt; color: var(--muted); font-style: italic; padding-right: .12em; }
 .org-blurb { color: var(--muted); font-style: italic; margin: 0 0 2px; }
 .role-title { font-weight: 600; font-style: italic; }
-.dates { font-size: 9pt; color: var(--muted); }
-.bullets li::before { width: 3.5px; height: 3.5px; border-radius: 0; transform: rotate(45deg); top: .6em; }
+.dates { font-size: 9.4pt; color: var(--muted); }
+.bullets li::before { width: 3.5px; height: 3.5px; border-radius: 0; transform: rotate(45deg); margin-right: 6.5px; }
 
 .skill-groups { display: grid; gap: 2px; }
-.skill-group h3 { display: inline; font: 600 9.8pt/1.32 var(--font-body); color: var(--accent); }
+.skill-group h3 { display: inline; font: 600 var(--size-body)/var(--leading) var(--font-body); color: var(--accent); }
 .skill-group h3::after { content: ": "; }
 .skill-group .skill-list { display: inline; }
 
 .doc-letter .masthead { text-align: left; }
-.doc-letter .letter-body { font: 10.5pt/1.55 var(--font-display); }
+.doc-letter .letter-body { font: 10.8pt/1.55 var(--font-display); }
 .doc-letter .subject { font-family: var(--font-display); color: var(--accent); }

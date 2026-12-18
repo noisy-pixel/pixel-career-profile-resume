@@ -52,6 +52,8 @@ def find_browser() -> str | None:
 
 
 def _browser_pdf(browser: str, html_path: Path, pdf_path: Path) -> None:
+    # The browser resolves a relative --print-to-pdf path against its own folder, not ours.
+    pdf_path = pdf_path.resolve()
     with tempfile.TemporaryDirectory(prefix="cp-browser-") as profile:
         # A throwaway profile keeps headless mode from attaching to a browser the user has open.
         cmd = [

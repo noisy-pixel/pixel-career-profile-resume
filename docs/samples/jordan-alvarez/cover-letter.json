@@ -1,0 +1,23 @@
+{
+  "doctype": "cover-letter",
+  "meta": { "theme": "modern", "filename_stem": "Jordan-Alvarez-Cover-Letter" },
+  "basics": {
+    "name": "Jordan Alvarez",
+    "headline": "Warehouse & Logistics Manager",
+    "location": "Columbus, OH",
+    "phone": "555-010-0142",
+    "email": "jordan.alvarez@example.com"
+  },
+  "date": "December 18, 2026",
+  "recipient": { "name": "Priya", "title": "Talent Acquisition", "company": "Ridgeline Recycling", "address": ["Columbus, OH"] },
+  "subject": "Warehouse and Logistics Manager",
+  "salutation": "Dear Priya,",
+  "paragraphs": [
+    "Your posting asks for someone who can bring order to a growing site while volume keeps climbing. That is the job I have done twice: once opening a new 210,000 sq ft fulfillment building in 14 weeks, and once steadying a busy manufacturing warehouse at Corvan Electronics. I would like to do it next for Ridgeline Recycling.",
+    "At Lakeshore Fulfillment I cut quarterly inventory variance from about 1.9% to 0.7% with a daily cycle-count plan, and brought dock-to-stock time from three days to under one by giving receiving its own crew. At Corvan I wrote the receiving and kitting playbook that two sister sites still train on.",
+    "I started on a forklift, I train in English and Spanish, and I would welcome the chance to talk about what your Columbus site needs next."
+  ],
+  "closing": "Sincerely,",
+  "signature": "Jordan Alvarez",
+  "claims": ["C-014", "C-020", "C-021", "C-023"]
+}

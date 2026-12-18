@@ -2,7 +2,7 @@
 name: resume-render
 description: This skill should be used to turn resume or cover-letter content into finished files, or to restyle files that already exist. Typical requests are "make a PDF of my resume", "render my resume", "change the resume theme", "try the classic look", "make it fit on one page", "I need a Word version", "give me a plain text version to paste" and "change the accent color". It renders a resume.json or cover-letter.json into a designed HTML page and PDF (modern, classic or compact theme, Letter or A4), an ATS-safe DOCX, and a plain-text version. The job-tailor skill calls it after drafting. It runs locally with Python's standard library and the Edge, Chrome or Chromium browser already on the machine.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Resume Render
@@ -37,13 +37,15 @@ Exit code 3 means the PDF could not be made, but the HTML, DOCX and TXT were sti
 ## Themes
 | Theme | Look | Good for |
 |---|---|---|
-| `modern` (default) | Geometric display name, deep teal accent, rule-line headings, label column for strengths and skills | Operations, logistics, business, tech: most people |
-| `classic` | Centered serif masthead, navy, hairline rules, justified summary | Conservative fields: finance, government, healthcare, legal, senior leadership |
-| `compact` | Dense layout, section labels in a left rail, burnt-sienna accent | Long careers or lots of detail that has to fit 1–2 pages |
+| `modern` (default) | Tinted masthead card, cobalt accent, strength cards, experience timeline with date pills, skill chips | Operations, logistics, business, tech: most people |
+| `classic` | Centered serif masthead, navy, hairline rules, one "Label: text" row per strength and skill group | Conservative fields: finance, government, healthcare, legal, senior leadership |
+| `compact` | Plain and efficient: geometric display name, deep teal accent, rule-line headings, label column for strengths and skills | Long careers or lots of detail that has to fit 1–2 pages; anyone who wants a quieter look |
 
 - The accent can be changed with `meta.accent` or `--accent`. Keep it dark (contrast of at least 4.5:1 against white).
 - Paper: `letter` for the US and Canada, `a4` for everywhere else.
 - Cover letters use the same theme as the resume, with a matching letterhead.
+- Each theme is one design for any length. Long resumes flow onto more pages: headings stay with what follows, bullets and entries are never split, and pages 2 and up carry "Name · Page 2 of 3" in the bottom margin.
+- Section headings, strength labels and skill-group labels are always rendered in Title Case.
 
 ## Which file to use where
 - **PDF**: emailing a recruiter or hiring manager, attaching to "upload resume" fields when the employer is small or the portal previews documents, printing for interviews.
@@ -51,7 +53,7 @@ Exit code 3 means the PDF could not be made, but the HTML, DOCX and TXT were sti
 - **TXT**: application forms that only accept pasted text. A cover letter's TXT has no letterhead, so it can be pasted into a form or an email body as is.
 - **HTML**: the editable source of the design. Open it in a browser to preview, and re-render from the JSON after changing content.
 
-The compact theme's left rail makes PDF text read row by row. For ATS portals, upload the DOCX.
+Every theme keeps one top-to-bottom reading order, so PDF text reads in the same order as the page. The DOCX is still the safest upload for large ATS portals.
 
 ## Fitting the page
 After each render, compare the page count to the target: `meta.max_pages` if set, otherwise the *Typical resume* column in `../career-interview/references/levels.md` for the profile's level. Never leave a few lines spilling onto an extra page.

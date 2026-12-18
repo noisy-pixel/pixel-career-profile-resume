@@ -9,6 +9,6 @@ Latin subsets in WOFF2 format, downloaded from Google Fonts. Every family is lic
 | Space Grotesk | © The Space Grotesk Project Authors (github.com/floriankarsten/space-grotesk) |
 | Source Serif 4 | © Adobe (github.com/adobe-fonts/source-serif) |
 | Source Sans 3 | © Adobe (github.com/adobe-fonts/source-sans) |
-| IBM Plex Sans | © IBM Corp. (github.com/IBM/plex) |
+| Figtree | © The Figtree Project Authors (github.com/erikdkennedy/figtree) |
 
 `render.py` embeds the fonts a theme needs into each HTML file as base64, so PDFs look identical on every machine and work offline.

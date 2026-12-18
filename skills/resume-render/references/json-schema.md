@@ -44,8 +44,8 @@ The contact line is built from `location`, `phone`, `email` and `links`, in that
   "basics": { "...": "..." },
   "summary": "Two to four sentences.",
   "sections": [
-    { "type": "highlights", "heading": "Core strengths",
-      "items": [ { "label": "Warehouse launches", "text": "Stood up receiving, storage and shipping flows..." } ] },
+    { "type": "highlights", "heading": "Core Strengths",
+      "items": [ { "label": "Warehouse Launches", "text": "Stood up receiving, storage and shipping flows..." } ] },
 
     { "type": "experience", "heading": "Experience",
       "items": [
@@ -60,10 +60,10 @@ The contact line is built from `location`, `phone`, `email` and `links`, in that
           ] }
       ] },
 
-    { "type": "skills", "heading": "Skills & systems",
+    { "type": "skills", "heading": "Skills & Systems",
       "groups": [ { "label": "Systems", "items": ["SAP", "Manhattan WMS", "Excel"] } ] },
 
-    { "type": "education", "heading": "Education & training",
+    { "type": "education", "heading": "Education & Training",
       "items": [ { "title": "Leadership Training", "org": "Harbor Point Logistics", "dates": "2016", "detail": "" } ] },
 
     { "type": "certifications", "heading": "Certifications",
@@ -90,7 +90,11 @@ Section types:
 - **`list`**: plain bullets.
 - **`text`**: one paragraph.
 
-Section order is the order of the array. Headings are free text, so use the words the job posting uses where they fit, for example "Warehouse & logistics experience".
+Section order is the order of the array. Headings are free text, so use the words the job posting uses where they fit, for example "Warehouse & Logistics Experience".
+
+Section headings, `highlights` labels and `skills` group labels are rendered in Title Case in every format ("Skills & systems" becomes "Skills & Systems"). Small words such as "and", "of" and "to" stay lowercase, and words that already contain a capital ("SAP", "3PL", "iOS") are kept as written. Write them in Title Case anyway, so the JSON reads the same as the output.
+
+A resume can be any length. Every theme handles page breaks the same way: section headings, job headings and role lines stay with the content below them, and bullets, entries and strength cards are never split across pages. Fit is a content decision; see "Fitting the page" in `../SKILL.md`.
 
 Dates are display strings, such as "Jul 2016", "2019" or "Present". Keep the format consistent across the document.
 
