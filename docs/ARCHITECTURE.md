@@ -56,7 +56,8 @@ The claim, verification and scope model comes from James's earlier `career-data/
 ## Platforms
 - **Claude Code and the Claude Desktop app (Cowork):** `.claude-plugin/plugin.json` plus `.claude-plugin/marketplace.json` (the repo is its own marketplace, with source `./`).
 - **Codex / ChatGPT desktop:** `.codex-plugin/plugin.json` (compatibility manifest) plus `.agents/plugins/marketplace.json`, with source path `./`. This hasn't been tested yet. The fallback is copying `skills/*` into `~/.agents/skills/`.
-- **Without file access:** career-interview tells the agent to keep the structure in the conversation and hand the files back at the end.
+- **Finding the profile:** `build_profile.find_profile()` (used by every script) checks `--profile`, then the working folder or a `Career Profile` folder inside it (when it holds a `profile.md` with `profile_version:`), then `~/.career-profile/config.json`, then `~/Documents/Career Profile`. The working folder comes before the config because sandboxed desktop agents (Codex projects, Cowork) can often write only to the project folder and may not be able to save the home-folder config at all. `init_profile.py` treats saving the config as best effort and reports `working_folder_writable`.
+- **Without file access:** only when no folder on the person's machine is writable does career-interview keep the structure in the conversation and hand the files back at checkpoints. A writable project folder always counts as lasting storage.
 
 ## Testing changes
 ```

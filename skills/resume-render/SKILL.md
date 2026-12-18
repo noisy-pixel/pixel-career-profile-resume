@@ -2,7 +2,7 @@
 name: resume-render
 description: This skill should be used to turn resume or cover-letter content into finished files, or to restyle files that already exist. Typical requests are "make a PDF of my resume", "render my resume", "change the resume theme", "try the classic look", "make it fit on one page", "I need a Word version", "give me a plain text version to paste" and "change the accent color". It renders a resume.json or cover-letter.json into a designed HTML page and PDF (modern, classic or compact theme, Letter or A4), an ATS-safe DOCX, and a plain-text version. The job-tailor skill calls it after drafting. It runs locally with Python's standard library and the Edge, Chrome or Chromium browser already on the machine.
 metadata:
-  version: 0.2.0
+  version: 0.2.0 # x-release-please-version
 ---
 
 # Resume Render

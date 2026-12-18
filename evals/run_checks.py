@@ -22,9 +22,9 @@ PY = sys.executable
 results: list[tuple[str, bool, str]] = []
 
 
-def run(args: list[str], env: dict | None = None) -> subprocess.CompletedProcess:
+def run(args: list[str], env: dict | None = None, cwd: Path | None = None) -> subprocess.CompletedProcess:
     return subprocess.run([PY, "-I", *map(str, args)], capture_output=True, text=True, encoding="utf-8",
-                          env={**os.environ, **(env or {})}, timeout=300)
+                          env={**os.environ, **(env or {})}, cwd=cwd, timeout=300)
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
@@ -48,6 +48,18 @@ def main() -> int:
     check("init_profile creates files", r.returncode == 0 and (fresh / "profile.md").exists(), r.stderr)
     r = run([S / "career-interview/scripts/init_profile.py", "--path", fresh], env)
     check("init_profile keeps existing files", '"kept_existing"' in r.stdout and "profile.md" in r.stdout, r.stdout)
+
+    # A project folder (Codex / Cowork): the home-folder config can't be written, and a new chat
+    # started in the project must still find the profile there.
+    (out / "blocker").write_text("not a folder", encoding="utf-8")
+    sandbox = {"CAREER_PROFILE_CONFIG": str(out / "blocker" / "config.json")}
+    project = out / "project"
+    project.mkdir(exist_ok=True)
+    r = run([S / "career-interview/scripts/init_profile.py", "--name", "Test Person", "--path", project], sandbox, cwd=project)
+    check("init_profile works when the config can't be saved",
+          r.returncode == 0 and '"config_saved": false' in r.stdout and (project / "profile.md").exists(), r.stdout + r.stderr)
+    r = run([S / "career-interview/scripts/init_profile.py", "--show"], sandbox, cwd=project)
+    check("a new chat in the project finds the profile", '"found_by": "working folder"' in r.stdout, r.stdout)
 
     r = run([S / "career-interview/scripts/build_profile.py", "--profile", profile])
     data = json.loads((profile / "profile.json").read_text(encoding="utf-8")) if (profile / "profile.json").exists() else {}

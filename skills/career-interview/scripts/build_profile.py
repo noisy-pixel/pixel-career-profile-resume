@@ -7,7 +7,8 @@ Usage:
   python build_profile.py --next-ids                  # print the next free ID of every kind
   python build_profile.py --quiet                     # write profile.json, print only problems
 
-The folder is found from --profile, else ~/.career-profile/config.json, else ~/Documents/Career Profile.
+The folder is found from --profile, else the working folder (or a "Career Profile" folder in it) when it
+holds a profile, else ~/.career-profile/config.json, else ~/Documents/Career Profile.
 The format is documented in ../references/profile-template.md. Standard library only.
 Exit code: 0 ok, 1 profile missing, 2 parse problems were found (profile.json is still written).
 """
@@ -48,16 +49,44 @@ GAP_ACTIVE = {"open", "asked", "cant-recall", "deferred"}
 USABLE = {"confirmed", "sourced", "estimate"}
 
 
-def locate_profile(arg: str | None) -> Path:
+def is_profile_dir(folder: Path) -> bool:
+    """True when the folder holds a career-profile profile.md (not just any file of that name)."""
+    try:
+        head = (folder / "profile.md").read_text(encoding="utf-8", errors="ignore")[:400]
+    except OSError:
+        return False
+    return "profile_version:" in head
+
+
+def workspace_profile(start: Path | None = None) -> Path | None:
+    """A profile in the folder the agent is working in: the project folder itself, or a
+    "Career Profile" folder inside it. Sandboxed apps (Codex, Cowork projects) can often
+    write only there, and every new chat in the project starts in it."""
+    cwd = (start or Path.cwd()).resolve()
+    for cand in (cwd, cwd / "Career Profile"):
+        if is_profile_dir(cand):
+            return cand
+    return None
+
+
+def find_profile(arg: str | None) -> tuple[Path, str]:
+    """Return (folder, how it was found): --profile, the working folder, the saved config, or the default."""
     if arg:
-        return Path(arg).expanduser().resolve()
+        return Path(arg).expanduser().resolve(), "argument"
+    ws = workspace_profile()
+    if ws:
+        return ws, "working folder"
     try:
         cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
         if cfg.get("profile_dir"):
-            return Path(cfg["profile_dir"])
+            return Path(cfg["profile_dir"]), "saved config"
     except (OSError, ValueError):
         pass
-    return DEFAULT_DIR
+    return DEFAULT_DIR, "default"
+
+
+def locate_profile(arg: str | None) -> Path:
+    return find_profile(arg)[0]
 
 
 def slugify(text: str) -> str:
