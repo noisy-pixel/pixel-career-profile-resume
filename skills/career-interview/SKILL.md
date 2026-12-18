@@ -2,7 +2,7 @@
 name: career-interview
 description: This skill should be used when someone wants to build, continue or update their career profile, or wants general help with their resume or work history when no specific job posting is involved. Typical requests are "help me with my resume", "I need a resume", "interview me about my work history", "build my career profile", "here's my old resume", "let's keep going on my profile", "fill in my gaps", "I got promoted" and "add my new job". It runs a one-question-at-a-time interview (voice or text), saves facts as they're learned to a profile folder (profile.md, gaps.md, stories.md), keeps a ledger of open questions for later rounds, and imports old resumes and LinkedIn exports. When a job posting or a specific role is involved, the job-tailor skill is used instead; it comes back here if there is no profile yet.
 metadata:
-  version: 0.2.0 # x-release-please-version
+  version: 0.2.1 # x-release-please-version
 ---
 
 # Career Interview
