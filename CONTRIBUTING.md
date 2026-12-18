@@ -16,7 +16,7 @@
    claude plugin validate .
    ```
    After a theme change, also run `python tools/make_screenshots.py` (see [docs/THEMES.md](docs/THEMES.md#updating-these-screenshots)).
-4. Open a PR into `main`. **Squash and merge** a single-topic PR, with a PR title in Conventional Commit form, since the title becomes the commit. Use **Rebase and merge** when the PR holds several meaningful commits that should each appear in the changelog.
+4. Open a PR into `main` and merge it with **Create a merge commit**. Every commit from the branch stays in `main`'s history and appears in the changelog. The merge commit itself ("Merge pull request #…") isn't a Conventional Commit, so release-please skips it. The branch is deleted automatically after the merge; its commits stay reachable through `main`.
 
 ## Releases
 
