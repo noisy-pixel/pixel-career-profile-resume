@@ -1,0 +1,21 @@
+# Opens (and keeps updated) a release PR from the conventional commits merged into main.
+# Merging that PR bumps every version (plugin manifests and skills), updates CHANGELOG.md,
+# tags vX.Y.Z and publishes the GitHub release. See CONTRIBUTING.md.
+name: release-please
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
