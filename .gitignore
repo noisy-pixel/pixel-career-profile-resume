@@ -1,0 +1,23 @@
+# Personal data never belongs in this repo.
+Career Profile/
+*Career Profile*/
+applications/
+profile.md
+!skills/**/profile.md
+gaps.md
+!skills/**/gaps.md
+stories.md
+!skills/**/stories.md
+profile.json
+*.pdf
+*.docx
+!evals/fixtures/**
+
+# Build / scratch
+__pycache__/
+*.pyc
+.out/
+evals/out/
+.DS_Store
+Thumbs.db
+evals/fixtures/**/profile.json

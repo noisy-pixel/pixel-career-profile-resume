@@ -1,0 +1,50 @@
+/* theme: modern
+   fonts: SpaceGrotesk-500 SpaceGrotesk-600 SpaceGrotesk-700 Inter-400 Inter-500 Inter-600 Inter-700
+   Clean sans with a geometric display face, one deep accent, rule-line section headings.
+   Good default for operations, business and tech. */
+:root {
+  --accent: #1f5e63;
+  --accent-soft: #e8f1f1;
+  --ink: #1a2024;
+  --muted: #55616a;
+  --line: #cfd6db;
+  --font-display: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+  --size-body: 9pt;
+  --leading: 1.34;
+}
+@page { margin: 0.45in 0.55in 0.5in; }
+
+.masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px;
+  padding-bottom: 9px; border-bottom: 2.5px solid var(--accent); }
+.name { font: 700 25pt/1 var(--font-display); letter-spacing: -0.015em; }
+.headline { font: 500 10pt/1.3 var(--font-body); color: var(--accent); margin-top: 6px; }
+.contact { display: flex; flex-direction: column; align-items: flex-end; font-size: 8.6pt; line-height: 1.5; color: var(--muted); text-align: right; }
+.contact .c-item:first-child { color: var(--ink); font-weight: 600; }
+
+.sec { margin-top: 12px; }
+.sec h2 { font: 600 9.6pt/1 var(--font-display); text-transform: uppercase; letter-spacing: .06em;
+  color: var(--accent); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+.sec h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.highlights { display: grid; gap: 2px; }
+.highlights .hl { display: flex; gap: 10px; }
+.highlights dt { flex: 0 0 1.7in; font-weight: 600; color: var(--accent); }
+
+.job { margin-top: 8px; }
+.org { font: 700 10.4pt/1.2 var(--font-display); }
+.job-loc { font-size: 8.5pt; color: var(--muted); }
+.org-blurb { color: var(--muted); font-size: 8.5pt; margin: 1px 0 2px; }
+.role { margin-top: 2px; }
+.role-title { font-weight: 600; font-size: 9.5pt; }
+.dates { font-size: 8.5pt; color: var(--muted); }
+.bullets li strong { color: var(--ink); }
+
+.entry-sub, .entry-detail { font-size: 8.6pt; }
+.skill-groups { display: grid; gap: 3px; }
+.skill-group { display: flex; gap: 10px; }
+.skill-group h3 { flex: 0 0 1.7in; font: 600 9pt/1.34 var(--font-body); color: var(--accent); }
+
+.doc-letter .letter-body { font-size: 10pt; line-height: 1.5; max-width: 6.6in; }
+.doc-letter .letter-meta { color: var(--muted); }
+.doc-letter .subject { color: var(--accent); font-family: var(--font-display); letter-spacing: .02em; }

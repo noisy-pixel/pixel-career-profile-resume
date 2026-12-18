@@ -1,0 +1,86 @@
+{
+  "doctype": "resume",
+  "meta": {
+    "theme": "modern",
+    "paper": "letter",
+    "filename_stem": "Marco-Delgado-Resume",
+    "target": { "company": "Example Foods DC", "role": "Warehouse Manager" },
+    "max_pages": 1
+  },
+  "basics": {
+    "name": "Marco Delgado",
+    "headline": "Warehouse Operations Leader · 3PL & Grocery Distribution",
+    "location": "Fort Worth, TX",
+    "phone": "555-010-2233",
+    "email": "marco.delgado@example.com",
+    "links": [{ "label": "linkedin.com/in/marco-delgado-example", "url": "https://www.linkedin.com/in/marco-delgado-example" }]
+  },
+  "summary": "Warehouse supervisor with 12 years on the floor, from forklift operator to running a 42-person second shift in a 180,000 sq ft third-party logistics building. Known for fixing the process instead of blaming the picker: raised pick accuracy to 99.6%, cut turnover roughly in half, and kept the shift safe for 600+ days. Bilingual in English and Spanish.",
+  "sections": [
+    {
+      "type": "highlights",
+      "heading": "Core strengths",
+      "items": [
+        { "label": "Accuracy & flow", "text": "Scan-to-confirm staging, cycle counts, dock scheduling across 14 doors." },
+        { "label": "People & retention", "text": "Fair overtime rotation, promote-from-within, bilingual training." },
+        { "label": "Safety", "text": "Daily huddles, OSHA forklift certification, 600+ days without a recordable." }
+      ]
+    },
+    {
+      "type": "experience",
+      "heading": "Experience",
+      "items": [
+        {
+          "org": "Northline Distribution",
+          "location": "Fort Worth, TX",
+          "blurb": "Third-party logistics for regional grocery and beverage clients; about 220 employees on site.",
+          "roles": [
+            {
+              "title": "Warehouse Operations Supervisor, Second Shift",
+              "start": "Apr 2020",
+              "end": "Present",
+              "bullets": [
+                { "lead": "Accuracy", "text": "Raised second-shift pick accuracy from about **98.1% to 99.6%** in one year by adding a scan-to-confirm step at staging.", "claims": ["C-001"] },
+                { "lead": "Retention", "text": "Cut second-shift turnover roughly in half over 18 months by rebuilding the overtime rotation and promoting from within.", "claims": ["C-002"] },
+                { "lead": "Volume", "text": "Lead 4 leads and about 38 associates shipping about 1,100 outbound pallets a week across 14 dock doors.", "claims": ["C-003"] },
+                { "lead": "Safety", "text": "Run a daily 10-minute safety huddle; second shift has gone 600+ days without a recordable injury.", "claims": ["C-005"] },
+                { "text": "Built the 5-day forklift and RF onboarding checklist now used by both shifts.", "claims": ["C-004"] }
+              ]
+            },
+            {
+              "title": "Warehouse Lead",
+              "start": "Jun 2017",
+              "end": "Apr 2020",
+              "bullets": [
+                { "text": "Led weekly cycle counts for the beverage zone and trained new hires on reach trucks.", "claims": ["C-007", "C-008"] }
+              ]
+            }
+          ]
+        },
+        {
+          "org": "Lone Star Freight",
+          "location": "Arlington, TX",
+          "roles": [{ "title": "Forklift Operator", "start": "Feb 2014", "end": "Jun 2017", "bullets": [] }]
+        }
+      ]
+    },
+    {
+      "type": "skills",
+      "heading": "Skills & systems",
+      "groups": [
+        { "label": "Systems", "items": ["Manhattan WMS", "RF scanning", "Excel (pivot tables, shift reports)"] },
+        { "label": "Equipment", "items": ["Sit-down, stand-up & reach forklifts", "Pallet jacks"] },
+        { "label": "Languages", "items": ["English", "Spanish (fluent)"] }
+      ]
+    },
+    {
+      "type": "certifications",
+      "heading": "Certifications & training",
+      "items": [
+        { "title": "OSHA Forklift Operator (sit-down, stand-up, reach)", "org": "Employer-issued", "dates": "Renewed 2025" },
+        { "title": "OSHA 10-Hour General Industry", "dates": "2021" },
+        { "title": "Completed Lean Six Sigma Yellow Belt coursework", "org": "Tarrant County College", "dates": "2022" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "doctype": "cover-letter",
+  "meta": { "theme": "modern", "filename_stem": "Marco-Delgado-Cover-Letter" },
+  "basics": {
+    "name": "Marco Delgado",
+    "headline": "Warehouse Operations Leader",
+    "location": "Fort Worth, TX",
+    "phone": "555-010-2233",
+    "email": "marco.delgado@example.com"
+  },
+  "date": "December 17, 2026",
+  "recipient": { "name": "Hiring Team", "company": "Example Foods Distribution Center", "address": ["Dallas, TX"] },
+  "subject": "Warehouse Manager application",
+  "salutation": "Dear Hiring Team,",
+  "paragraphs": [
+    "When I took over second shift at Northline Distribution, it was where good people went to quit. Four years later it is the shift people ask to move to, and it ships about 1,100 pallets a week at 99.6% pick accuracy. I would like to bring that same approach to your Dallas distribution center as Warehouse Manager.",
+    "Most of what I fixed was process, not people. A scan-to-confirm step at staging took accuracy from about 98.1% to 99.6% in a year. Rebuilding the overtime rotation so it was fair, and promoting from within, cut turnover roughly in half over 18 months. A daily ten-minute safety huddle helped the shift go more than 600 days without a recordable injury.",
+    "I started on a forklift twelve years ago, I still hold my certification, and I train in English and Spanish. I would welcome the chance to talk about what your building needs next."
+  ],
+  "closing": "Sincerely,",
+  "signature": "Marco Delgado",
+  "claims": ["C-001", "C-002", "C-003", "C-005"]
+}

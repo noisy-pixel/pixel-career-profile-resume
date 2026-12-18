@@ -1,0 +1,17 @@
+{
+  "name": "career-profile",
+  "owner": {
+    "name": "James Baron"
+  },
+  "metadata": {
+    "description": "Career profile interview + tailored resume and cover letter skills."
+  },
+  "plugins": [
+    {
+      "name": "career-profile",
+      "source": "./",
+      "description": "Build a deep career profile through a conversational interview, then tailor resumes and cover letters to any job posting.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "job": { "company": "Example Foods DC", "role": "Warehouse Manager", "location": "Dallas, TX", "work_mode": "on-site", "ats": "unknown", "seniority": "manager" },
+  "requirements": [
+    { "id": "R1", "kind": "must", "text": "5+ years warehouse supervision", "keywords": ["warehouse", "supervisor"], "evidence": ["P-01", "P-02"], "rating": "strong" },
+    { "id": "R2", "kind": "must", "text": "Inventory accuracy and cycle counting", "keywords": ["inventory accuracy", "cycle counts"], "evidence": ["C-001", "C-007"], "rating": "strong" },
+    { "id": "R3", "kind": "must", "text": "WMS experience", "keywords": ["WMS"], "evidence": ["P-01"], "rating": "strong" },
+    { "id": "R4", "kind": "must", "text": "Labor budgeting and P&L", "keywords": ["labor budget", "P&L"], "evidence": ["C-006"], "rating": "none", "note": "C-006 unsure; G-001 open" },
+    { "id": "R5", "kind": "nice", "text": "Bilingual Spanish", "keywords": ["Spanish"], "evidence": [], "rating": "strong" },
+    { "id": "R6", "kind": "nice", "text": "Lean / continuous improvement", "keywords": ["continuous improvement", "lean"], "evidence": [], "rating": "adjacent" }
+  ],
+  "keywords": ["OSHA", "safety"]
+}

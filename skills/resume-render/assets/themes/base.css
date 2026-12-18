@@ -1,0 +1,89 @@
+/* Shared structure for every theme. Themes override variables and add character.
+   One semantic, single-flow DOM: headings, lists and paragraphs in reading order,
+   so PDF text extraction and ATS parsers see the same order a person reads. */
+:root {
+  --ink: #1b2126;
+  --muted: #5a656d;
+  --line: #d3d9dd;
+  --accent: #1f5e63;
+  --accent-soft: #eaf2f2;
+  --font-display: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --size-body: 9.2pt;
+  --leading: 1.32;
+  --page-pad-y: 0.55in;
+  --page-pad-x: 0.6in;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+body {
+  font: var(--size-body)/var(--leading) var(--font-body);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, dl, dd, address { margin: 0; padding: 0; }
+address { font-style: normal; }
+ul { list-style: none; }
+strong { font-weight: 600; }
+
+.page { width: 8.5in; margin: 0 auto; padding: var(--page-pad-y) var(--page-pad-x); }
+.paper-a4 .page { width: 210mm; }
+
+@media screen {
+  body { background: #e6eaec; }
+  .page { background: #fff; margin: 28px auto; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 8px 28px rgba(0,0,0,.10); min-height: 11in; }
+  .paper-a4 .page { min-height: 297mm; }
+}
+@media print {
+  .page { width: auto; padding: 0; margin: 0; }
+}
+
+/* Masthead */
+.contact .c-item { white-space: nowrap; }
+
+/* Sections */
+.sec { margin-top: 12px; }
+.sec h2 { break-after: avoid; page-break-after: avoid; }
+.sec-summary p { max-width: 100%; }
+
+/* Highlights (label + text rows) */
+.highlights .hl { break-inside: avoid; }
+
+/* Experience */
+.job { margin-top: 7px; }
+.job-head, .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.job-head, .role-head, .org-blurb { break-after: avoid; page-break-after: avoid; }
+.dates, .job-loc { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.role + .role { margin-top: 4px; }
+.bullets { margin-top: 2px; }
+.bullets li { position: relative; padding-left: 12px; margin: 1.5px 0; break-inside: avoid; page-break-inside: avoid; }
+.bullets li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+/* Generic entries (education, certifications) */
+.entry { margin-top: 4px; break-inside: avoid; }
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.entry-title { font-weight: 600; }
+.entry-sub, .entry-detail { color: var(--muted); }
+
+/* Skills */
+.skill-group { break-inside: avoid; }
+.skill-list span { white-space: nowrap; }
+.skill-list span:not(:last-child)::after { content: "·"; margin: 0 .45em; color: var(--accent); font-weight: 700; }
+
+/* Cover letter */
+.doc-letter .letter-meta { margin-top: 26px; }
+.doc-letter .recipient { margin-top: 12px; }
+.doc-letter .subject { margin-top: 16px; font-weight: 600; }
+.doc-letter .letter-body { margin-top: 14px; }
+.doc-letter .letter-body p { margin: 0 0 10px; }
+.doc-letter .signature { margin-top: 26px; font-weight: 600; }
+
+/* Narrow screens (preview on a phone) */
+@media screen and (max-width: 700px) {
+  .page { width: auto; margin: 0; padding: 22px 18px; min-height: 0; }
+  .masthead, .job-head, .role-head, .entry-head { flex-direction: column; align-items: flex-start; gap: 0; }
+}

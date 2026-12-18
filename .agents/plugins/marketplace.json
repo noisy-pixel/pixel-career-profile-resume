@@ -1,0 +1,12 @@
+{
+  "name": "career-profile",
+  "interface": { "displayName": "Career Profile" },
+  "plugins": [
+    {
+      "name": "career-profile",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

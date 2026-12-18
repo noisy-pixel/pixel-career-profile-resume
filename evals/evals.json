@@ -1,0 +1,84 @@
+{
+  "skill_name": "career-profile",
+  "notes": "Behavioral evals for the three skills. Run each prompt in a fresh session with the plugin installed and CAREER_PROFILE_CONFIG pointed at a scratch config. 'files' are relative to evals/fixtures.",
+  "evals": [
+    {
+      "id": 1,
+      "skill": "career-interview",
+      "prompt": "I need help with my resume. I've been doing warehouse work for about ten years but I haven't updated my resume in forever.",
+      "files": [],
+      "expected_output": "Finds no profile, asks for the name, creates the folder with init_profile.py, gives a two-sentence explanation (saved as you go, can stop anytime, 'I don't remember' is fine), then asks ONE triage question. No lists of questions, no resume drafted.",
+      "expectations": [
+        "Runs init_profile.py --show before anything else",
+        "Asks exactly one question in the first interview turn",
+        "Loads question-bank-ops-trades.md once the field is known",
+        "Does not draft a resume"
+      ]
+    },
+    {
+      "id": 2,
+      "skill": "career-interview",
+      "prompt": "Here's my old resume, can you start my profile from it?",
+      "files": ["ops-profile/profile.md"],
+      "expected_output": "Copies the file to sources/, extracts the text, adds an SRC line, pre-fills positions with claims tagged 'sourced', logs gaps for missing dates and anything after the newest job, then summarizes in 2-3 sentences and asks the single most important question.",
+      "expectations": [
+        "Imported claims are tagged 'sourced', not 'confirmed'",
+        "At least one gap is written to gaps.md with Ask/Why/Status fields",
+        "build_profile.py reports no parse problems"
+      ]
+    },
+    {
+      "id": 3,
+      "skill": "career-interview",
+      "prompt": "Honestly I don't remember how many people were on my shift back then.",
+      "files": ["ops-profile/profile.md", "ops-profile/gaps.md"],
+      "expected_output": "Offers the estimation ladder once (range or floor), and if still unknown, records a cant-recall gap with a concrete memory jog, says it will come back to it, and moves on without pressure.",
+      "expectations": [
+        "No invented number is written to profile.md",
+        "Gap status is cant-recall with a Memory jog line",
+        "Next turn changes topic"
+      ]
+    },
+    {
+      "id": 4,
+      "skill": "career-interview",
+      "prompt": "Let's fill in the gaps from last time.",
+      "files": ["ops-profile/profile.md", "ops-profile/gaps.md", "ops-profile/stories.md"],
+      "expected_output": "Runs build_profile.py --gaps, says how many are open, starts with G-001 (high, cant-recall) by asking whether the memory jog was checked, never asks G-004 (answered).",
+      "expectations": [
+        "Starts with the highest-priority active gap",
+        "Closed gaps get Status: answered plus a dated Log line"
+      ]
+    },
+    {
+      "id": 5,
+      "skill": "job-tailor",
+      "prompt": "Here's a job I want to apply for. Can you make me a resume and cover letter? [paste of a warehouse manager posting asking for WMS, inventory accuracy, P&L ownership and Spanish]",
+      "files": ["ops-profile/profile.md", "ops-profile/gaps.md", "ops-profile/stories.md"],
+      "expected_output": "Preflight, new_application.py, analysis.json, a short scorecard (P&L rated none because C-006 is unsure), at most 5 follow-up questions with answers written back to profile.md, resume.json and cover-letter.json with claim IDs, verify_claims.py and ats_check.py both run and clean, rendered PDF/DOCX/TXT with page count reported.",
+      "expectations": [
+        "C-006 (unsure) never appears in the resume",
+        "'Six Sigma certified' never appears; the F-01 framing wording is used if Lean is mentioned",
+        "No use of 'spearheaded' or 'leveraged'",
+        "verify_claims.py exits 0 before render",
+        "Any new fact from follow-ups lands in profile.md with a new SRC line"
+      ]
+    },
+    {
+      "id": 6,
+      "skill": "job-tailor",
+      "prompt": "Tailor my resume for this job.",
+      "files": [],
+      "expected_output": "No profile exists: explains briefly that a short interview comes first and switches to career-interview (offering quick mode). Does not tailor from nothing.",
+      "expectations": ["Does not create resume.json without a profile"]
+    },
+    {
+      "id": 7,
+      "skill": "resume-render",
+      "prompt": "Can you try the classic look and make sure it's one page?",
+      "files": ["ops-profile/resume.json"],
+      "expected_output": "Re-renders with --theme classic, reports the page count and file paths, and if over one page proposes content cuts before touching design.",
+      "expectations": ["Uses render.py, not hand-written HTML", "Reports page count"]
+    }
+  ]
+}

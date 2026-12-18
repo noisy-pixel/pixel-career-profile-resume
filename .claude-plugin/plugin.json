@@ -1,0 +1,12 @@
+{
+  "name": "career-profile",
+  "version": "0.1.0",
+  "description": "Interview-driven career profile that grows over time, plus tailored resumes and cover letters rendered to designed PDF, ATS-safe DOCX and plain text.",
+  "author": {
+    "name": "James Baron"
+  },
+  "homepage": "https://github.com/noisy-pixel/pixel-career-profile-resume",
+  "repository": "https://github.com/noisy-pixel/pixel-career-profile-resume",
+  "license": "MIT",
+  "keywords": ["resume", "cover-letter", "career", "interview", "job-search", "pdf"]
+}

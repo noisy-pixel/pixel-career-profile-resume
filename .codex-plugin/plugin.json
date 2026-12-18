@@ -1,0 +1,17 @@
+{
+  "name": "career-profile",
+  "version": "0.1.0",
+  "description": "Interview-driven career profile that grows over time, plus tailored resumes and cover letters rendered to designed PDF, ATS-safe DOCX and plain text.",
+  "author": { "name": "James Baron" },
+  "homepage": "https://github.com/noisy-pixel/pixel-career-profile-resume",
+  "repository": "https://github.com/noisy-pixel/pixel-career-profile-resume",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Career Profile",
+    "shortDescription": "Build your career profile by conversation, then tailor resumes and cover letters to any job.",
+    "longDescription": "A conversational interview (works by voice) builds a detailed career profile that tracks what is still unknown and comes back to it later. Share any job posting to get a tailored, honesty-checked resume and cover letter as a designed PDF, an ATS-safe Word file and plain text.",
+    "developerName": "James Baron",
+    "category": "Productivity"
+  }
+}
