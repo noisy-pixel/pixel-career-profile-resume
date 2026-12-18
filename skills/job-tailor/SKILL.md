@@ -2,7 +2,7 @@
 name: job-tailor
 description: This skill should be used whenever a specific job is involved, or a finished resume is wanted from an existing career profile. It applies when someone shares a job posting (pasted, a file or a link) or asks for a resume, cover letter or application answers for a particular role or company, even when phrased as "help me with my resume for this job". Typical requests are "here's a job I want to apply for", "tailor my resume for <company>", "write a cover letter for this role", "am I a fit for this?", "answer these application questions" and "make me a resume from my profile". It drafts from the career profile with honesty and ATS keyword checks, saves what follow-up questions uncover back into the profile, and renders through resume-render. With no profile yet, it starts a short career-interview first.
 metadata:
-  version: 0.1.0
+  version: 0.2.0 # x-release-please-version
 ---
 
 # Job Tailor
@@ -36,8 +36,8 @@ Script paths in this skill are relative to this skill's folder, which is usually
 ## Workflow
 
 ### 0. Preflight (every time)
-1. **Check the environment** as career-interview does: will files written now last (a folder on the person's own computer), and does Python run? If not, work in the conversation and hand over the files at the end.
-2. Find the profile with `init_profile.py --show`. If it isn't where the config says, check the folder the person mentions, then ask.
+1. **Check the environment** as career-interview does: does Python run, and where can files be written? A writable project folder on the person's computer counts as lasting storage, so write the application there; never keep it only in the conversation because the default folder is out of the sandbox's reach. Only with no writable folder at all, work in the conversation and hand over the files at the end.
+2. Find the profile with `init_profile.py --show`. It looks in the working folder first (the project the chat was started in), then the saved config. If it still isn't found, check the folder the person mentions, then ask.
 3. Run `build_profile.py --gaps 5` and read `profile.md` in full. Read sections 14–17 (voice, exclusions, framings, private context) with particular care, because they limit what may be written.
 4. Act on the readiness level:
    - **not-started or no profile**: explain in two sentences that a short interview comes first, then switch to the career-interview skill (offer `quick` mode if there's a deadline). Don't tailor from an old resume alone.
@@ -132,6 +132,8 @@ Give the file paths and tell the person which file goes where:
 - the TXT for paste-only forms.
 
 Mention the application instructions from the posting (who to email, what to attach, the subject line). Note any open gaps that would strengthen the next application. Don't send anything on the person's behalf.
+
+Suggest starting the next job in a new chat in the same project: everything learned here is already in the profile, so a fresh chat finds it and stays quick.
 
 ## Rules that never bend
 - **Every number, title, date, tool and result must exist in the profile.** If it doesn't, ask (step 4) or leave it out. Simple arithmetic on profile facts (years of experience, team totals) is allowed if it's exactly right.

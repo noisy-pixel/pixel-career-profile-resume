@@ -2,7 +2,7 @@
 name: career-interview
 description: This skill should be used when someone wants to build, continue or update their career profile, or wants general help with their resume or work history when no specific job posting is involved. Typical requests are "help me with my resume", "I need a resume", "interview me about my work history", "build my career profile", "here's my old resume", "let's keep going on my profile", "fill in my gaps", "I got promoted" and "add my new job". It runs a one-question-at-a-time interview (voice or text), saves facts as they're learned to a profile folder (profile.md, gaps.md, stories.md), keeps a ledger of open questions for later rounds, and imports old resumes and LinkedIn exports. When a job posting or a specific role is involved, the job-tailor skill is used instead; it comes back here if there is no profile yet.
 metadata:
-  version: 0.1.0
+  version: 0.2.0 # x-release-please-version
 ---
 
 # Career Interview
@@ -13,7 +13,7 @@ The interview is a **loop, not a script**. It follows what the person brings up,
 
 ## Files and scripts
 
-Each profile is a folder, by default `~/Documents/Career Profile/`. Its location is remembered in `~/.career-profile/config.json`.
+Each profile is a folder of plain files on the person's computer. The best home for it is the **project folder** the person opened in their app (a Codex project, a Claude Cowork project, or the folder Claude Code was started in), so every new chat in that project starts next to the profile. Otherwise it defaults to `~/Documents/Career Profile/`, and its location is remembered in `~/.career-profile/config.json`.
 
 | File | What it is |
 |---|---|
@@ -25,7 +25,7 @@ Each profile is a folder, by default `~/Documents/Career Profile/`. Its location
 
 The scripts live in this skill's `scripts/` folder:
 
-- `init_profile.py --name "Full Name" [--path DIR]` creates the folder or finds it, and remembers its location. `--show` reports where the profile is.
+- `init_profile.py --show` reports where the profile is (`found_by`: argument, working folder, saved config or default), what it holds, and whether the working folder is writable. `init_profile.py --name "Full Name" --path DIR` creates it; existing files are kept.
 - `extract_text.py FILE… --out-dir <profile>/sources` reads .docx, .pdf, .txt, .md, .rtf and .html.
 - `build_profile.py [--profile DIR] [--gaps N] [--next-ids]` regenerates `profile.json` and prints a health report: readiness, thin positions, open gaps and the next free IDs. Fix every "Problems to fix" line it prints.
 
@@ -35,10 +35,14 @@ The exact line formats are in **`references/profile-template.md`**. Read it befo
 
 ## Starting a session
 
-0. **Check the environment.** Find out whether files written now will still be there next session (a folder on the person's own computer) or only in a temporary sandbox, and whether Python runs (`python --version`, or `py --version` on Windows). If the files won't last, or Python won't run, use the no-file-access flow below. Never say "everything's saved" unless the files are on the person's own machine.
-1. **Find the profile.** Run `init_profile.py --show`.
-   - If one exists, run `build_profile.py --gaps 8` and read `profile.md`, so the session builds on what's already known.
-   - If none exists, ask the person's name. Suggest the default folder. If they're working inside a code repository, suggest a folder outside it. Then run `init_profile.py`.
+0. **Check the environment.** Check that Python runs (`python --version`, or `py --version` on Windows), then run `init_profile.py --show`. A project or working folder on the person's computer that this session can write to (`working_folder_writable: true`) **is** lasting storage: use it. Don't keep the profile in the conversation just because the default folder or the home-folder config is off limits to the sandbox. Use the no-file-access flow below only when no folder on the person's machine is writable, or Python won't run. Never say "everything's saved" unless the files are on the person's own machine.
+1. **Find the profile** from the `--show` output.
+   - If one exists (`files.profile.md` is true), run `build_profile.py --gaps 8` and read `profile.md`, so the session builds on what's already known.
+   - If none exists, ask the person's name, then create it with `init_profile.py --name "…" --path "<folder>"`:
+     - **Session started in a project folder that's empty or meant for this:** use that folder. If it already holds unrelated files, use `<it>/Career Profile`.
+     - **Otherwise:** suggest `~/Documents/Career Profile`, check it's writable, and fall back to the working folder if it isn't.
+     - **Never inside a code repository** (the script warns): personal data could end up committed.
+   - Tell the person where the files are, in one sentence, and that future chats should be started in the same project.
 2. **Open the session's source line now.** Add `SRC-## · interview · session YYYY-MM-DD · YYYY-MM-DD · in progress` to section 18 (next ID from `build_profile.py --next-ids`), cite it in every claim from this session, and fill in what was covered at the end. Writing it first keeps every mid-session check clean, and a dropped session still leaves valid references.
 3. **Read `references/conversation-style.md`** before saying anything else. It covers voice-friendly pacing and is not optional.
 4. **Pick the mode** from what the person said, using the table below. When it's unclear, ask one short question: "Want to start from the top, or pick up the open questions from last time?"
@@ -56,8 +60,11 @@ The exact line formats are in **`references/profile-template.md`**. Read it befo
 
 Modes can switch mid-session. A deep dive can turn up a story; a gaps round can turn into an update.
 
+### One project, a new chat for each session
+The files carry everything forward, so a long single chat isn't needed. Each interview round, and each job application, works best in its own new chat inside the same project: it starts fast, finds the profile by itself, and doesn't drag earlier conversations along. Suggest this when a session ends.
+
 ### Without lasting file access
-In a plain chat with no tools, or a sandbox that is wiped between sessions, keep the same structure in the conversation. Give the person the current `profile.md`, `gaps.md` and `stories.md` to download at every checkpoint, not only at the end, and ask them to share those files at the start of the next session.
+Only in a plain chat with no tools, or a sandbox with no writable folder on the person's machine, keep the same structure in the conversation. Give the person the current `profile.md`, `gaps.md` and `stories.md` to download at every checkpoint, not only at the end, and ask them to share those files at the start of the next session.
 
 ## The interview loop
 
@@ -124,7 +131,7 @@ Every session ends the same way, even a short one:
 3. Give a short recap in plain sentences:
    - what was added;
    - the 3 most valuable open gaps, each with its memory jog ("If you can find an old schedule, that answers the team-size question");
-   - what next time should cover.
+   - what next time should cover, and that it's best started as a new chat in the same project.
 4. If readiness is `usable` or `strong`, offer both kinds of resume: "I can make a general resume now, or a tailored one whenever you have a job posting." Either one hands off to the `job-tailor` skill. Don't start unless asked.
 5. Without lasting file access, hand over the three files to save.
 
