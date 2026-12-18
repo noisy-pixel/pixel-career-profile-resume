@@ -2,7 +2,7 @@
 name: job-tailor
 description: This skill should be used whenever a specific job is involved, or a finished resume is wanted from an existing career profile. It applies when someone shares a job posting (pasted, a file or a link) or asks for a resume, cover letter or application answers for a particular role or company, even when phrased as "help me with my resume for this job". Typical requests are "here's a job I want to apply for", "tailor my resume for <company>", "write a cover letter for this role", "am I a fit for this?", "answer these application questions" and "make me a resume from my profile". It drafts from the career profile with honesty and ATS keyword checks, saves what follow-up questions uncover back into the profile, and renders through resume-render. With no profile yet, it starts a short career-interview first.
 metadata:
-  version: 0.2.0 # x-release-please-version
+  version: 0.2.1 # x-release-please-version
 ---
 
 # Job Tailor
